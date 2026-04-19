@@ -1,0 +1,28 @@
+{
+  "s3": {
+    "bucket_name": "amzn-s3-global-tribe-user-bucket",
+    "source_prefix": "avatars/original/",
+    "destination_prefix": "avatars/thumbnail/"
+  },
+  "thumbnail": {
+    "max_width": 200,
+    "max_height": 200,
+    "quality": 75,
+    "format": "JPEG",
+    "content_type": "image/jpeg"
+  },
+  "cache_control": "max-age=31536000",
+  "lambda": {
+    "function_name": "profile-image-resizer",
+    "runtime": "python3.14",
+    "handler": "lambda_function.lambda_handler",
+    "timeout": 30,
+    "memory_size": 256,
+    "architecture": "x86_64",
+    "region": "ap-south-2"
+  },
+  "layer": {
+    "name": "pillow-python314",
+    "arn": "arn:aws:lambda:ap-south-2:572396340091:layer:pillow-python314:1"
+  }
+}
